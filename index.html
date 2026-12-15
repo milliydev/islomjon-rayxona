@@ -120,7 +120,6 @@ img{display:block;width:100%;height:auto}
 <p class="nm st" style="margin-top:0">Rayxona</p>
 <div class="chips st">
 <span class="chip"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>28-dekabr 2026</span>
-<span class="chip"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>18:00</span>
 <span class="chip"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>“Visol” to'yxonasi · Uychi</span>
 </div>
 <a class="down st" href="#couple">Pastga suring<i></i></a>
@@ -146,10 +145,6 @@ img{display:block;width:100%;height:auto}
 .date b{font:500 clamp(72px,22vw,104px)/1 "Cormorant Garamond",serif;color:var(--gold)}
 .date span{font-size:clamp(44px,12vw,58px)}
 .sub{margin:6px 0 0;font-size:19px}
-.time{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font:500 clamp(58px,17vw,78px)/1 "Cormorant Garamond",serif;color:var(--gold)}
-.time svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:1.3}
-.time .hand{transform-origin:22px 22px;animation:spin 12s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 .vn{margin:8px 0 0;font:500 clamp(28px,8vw,34px)/1.2 "Cormorant Garamond",serif;color:#3f382f}
 .btns{display:grid;gap:10px;max-width:320px;margin:18px auto 0}
 .btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fbf7f0;color:var(--ink);font:600 16px "Cormorant Garamond",serif;transition:transform .2s,background .2s}
@@ -175,13 +170,6 @@ img{display:block;width:100%;height:auto}
 <p class="kick rv">Sana</p>
 <div class="date rv"><b>28</b><span class="script">Dekabr</span></div>
 <p class="sub rv">2026, dushanba</p>
-</div>
-
-<div class="arch rv"><img src="img/night.jpg" alt=""></div>
-<div class="blk" style="padding-top:18px">
-<p class="kick rv">Vaqt</p>
-<div class="time rv"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M22 10v12"/><path class="hand" d="M22 22l8 5"/></svg>18:00</div>
-<p class="sub rv">kechqurun</p>
 </div>
 
 <div class="arch rv"><img src="img/open.jpg" alt=""></div>
@@ -286,7 +274,7 @@ img{display:block;width:100%;height:auto}
 {
 const card=document.getElementById('card'),cover=document.getElementById('cover'),door=document.getElementById('door'),inv=document.getElementById('inv'),bar=document.getElementById('bar');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Islomjon va Rayxona — Nikoh to\'yi')+'&dates=20261228T130000Z/20261228T180000Z&location='+encodeURIComponent("Visol to'yxonasi, Uychi tumani, Yangichek");
+const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Islomjon va Rayxona — Nikoh to\'yi')+'&dates=20261228/20261229&location='+encodeURIComponent("Visol to'yxonasi, Uychi tumani, Yangichek");
 document.getElementById('gcal').href=gcal;document.querySelector('.cal-link').href=gcal;
 
 function petals(n){
@@ -341,7 +329,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
   toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2400);
 });
 
-const target=new Date('2026-12-28T18:00:00+05:00').getTime();
+const target=new Date('2026-12-28T00:00:00+05:00').getTime();
 const el={d:document.getElementById('cdD'),h:document.getElementById('cdH'),m:document.getElementById('cdM'),s:document.getElementById('cdS')};
 const today=document.getElementById('today');
 function tick(){
