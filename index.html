@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islomjon va Rayxona — Nikoh to'yi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, festive — a watercolour wedding card
+   IDEA: a garden door you open; behind it the invitation unfolds scene by scene
+   PICTURE: watercolour door, hands with ring, couple under wisteria, night garden
+   COLOUR and TYPE: cream paper, wisteria pink, sage, antique gold; Great Vibes + Cormorant
+   LAYOUT: one 470px card over a blurred copy of the art; sections reveal as you scroll */
+:root{color-scheme:light;--bg:#ebe3d4;--paper:#f5efe4;--ink:#4a3f33;--soft:#7a6a56;--gold:#a8812f;--gold2:#d6b46a;--olive:#5b5a3e;--line:#e2d3b2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+.blur{position:fixed;inset:-80px;background:url(img/door-cover.jpg) center/cover no-repeat;filter:blur(60px) saturate(.9);opacity:.75;z-index:0}
+.card{max-width:470px;margin:0 auto;background:var(--paper);min-height:100vh;position:relative;z-index:1;overflow:hidden}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);line-height:1.1}
+img{display:block;width:100%;height:auto}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+.rv.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<div class="blur" aria-hidden="true"></div>
+<main class="card" id="card">
+
+<style>
+#cover{position:relative;text-align:center;min-height:100vh;padding-bottom:48px;background:var(--paper);z-index:3;transition:opacity 1s ease}
+#cover.gone{opacity:0;pointer-events:none}
+.hero-d{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;transform-origin:50% 55%;transition:transform 2.2s cubic-bezier(.55,0,.3,1)}
+.hero-d:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+.doors{position:absolute;left:33%;width:34.3%;top:27.9%;height:56.2%;border-radius:50% 50% 0 0/23.2% 23.2% 0 0;overflow:hidden;perspective:900px}
+.glow{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,#fffdf6,#f8e7bb 60%,#e6c47a);opacity:0;transition:opacity 1s .2s}
+.leaf{position:absolute;top:0;width:50%;height:100%;overflow:hidden;transition:transform 1.6s cubic-bezier(.6,.05,.3,1)}
+.leaf img{position:absolute;width:583.2%;max-width:none;top:-49.6%}
+.leaf.l{left:0;transform-origin:left center}.leaf.l img{left:-192.5%}
+.leaf.r{right:0;transform-origin:right center}.leaf.r img{left:-292.5%}
+.open .leaf.l{transform:rotateY(-105deg)}.open .leaf.r{transform:rotateY(105deg)}
+.open .glow{opacity:1}
+.open .hero-d{transform:scale(2.6) translateY(4%)}
+.ring{position:absolute;left:51%;top:61.8%;width:9%;aspect-ratio:1;border:2px solid #e2c272;border-radius:50%;transform:translate(-50%,-50%);animation:pulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{opacity:.8;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
+.open .ring{display:none}
+#cover h1{margin:4px 0 0;font-size:clamp(50px,14vw,66px);line-height:1.15;transition:opacity .6s}
+.hint{margin:22px 0 0;font-style:italic;font-size:clamp(18px,5vw,21px);color:#5e5043;transition:opacity .6s;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.open h1,.open .hint{opacity:0}
+</style>
+<section id="cover">
+<div class="hero-d" id="door" role="button" tabindex="0" aria-label="Eshikni ochish">
+<img src="img/door-cover.jpg" alt="Gullar bilan bezalgan ravoq va eshik">
+<div class="doors"><div class="glow"></div>
+<div class="leaf l"><img src="img/door-cover.jpg" alt=""></div>
+<div class="leaf r"><img src="img/door-cover.jpg" alt=""></div></div>
+<span class="ring"></span>
+</div>
+<h1 class="script">Sizga<br>taklifnoma keldi</h1>
+<p class="hint">Eshikni bosib, taklifnomani oching</p>
+</section>
+
+<style>
+#inv{display:none;text-align:center;padding-bottom:110px}
+.shown #inv{display:block}
+.shown #cover{position:absolute;inset:0 0 auto 0}
+.top{position:relative;overflow:hidden}
+.top img{transform:scale(1.12);opacity:0;transition:transform 7s cubic-bezier(.2,.6,.2,1),opacity 1.6s ease}
+.play .top img{transform:scale(1);opacity:1}
+.spark{position:absolute;left:55%;top:59%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,246,214,.95),rgba(255,236,180,0) 65%);transform:translate(-50%,-50%);opacity:0;animation:spark 3s ease-in-out 1.6s infinite}
+@keyframes spark{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.6)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1)}}
+.top .fade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 32%,rgba(245,239,228,.55) 46%,var(--paper) 72%)}
+.over{position:absolute;left:0;right:0;top:38%;padding:0 22px}
+.st{opacity:0;transform:translateY(22px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.play .st{opacity:1;transform:none}
+.play .st:nth-child(1){transition-delay:1.2s}.play .st:nth-child(2){transition-delay:1.7s}.play .st:nth-child(3){transition-delay:2.2s}.play .st:nth-child(4){transition-delay:2.6s}.play .st:nth-child(5){transition-delay:3.1s}.play .st:nth-child(6){transition-delay:3.6s}
+.label{margin:0;font-size:clamp(20px,5.6vw,25px);color:#3f382f}
+.nm{margin:8px 0 0;font:500 clamp(38px,11vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.amp{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0;color:var(--gold2)}
+.amp i{width:46px;height:1px;background:var(--gold2)}
+.amp b{font:400 34px "Great Vibes",cursive;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(251,247,240,.85);font-size:15px;white-space:nowrap}
+.chip svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.down{display:inline-flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px;color:var(--soft);text-decoration:none;font-size:15px;font-style:italic;min-height:44px}
+.down i{width:12px;height:12px;border-right:1.4px solid;border-bottom:1.4px solid;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
+</style>
+<section id="inv">
+<div class="top" id="top">
+<img src="img/hands.jpg" alt="Kelin va kuyovning qo'llari, orasida oltin uzuk">
+<span class="spark"></span>
+<div class="fade"></div>
+<div class="over">
+<p class="label st">Nikoh to'yiga taklifnoma</p>
+<p class="nm st">Islomjon</p>
+<div class="amp st"><i></i><b>&amp;</b><i></i></div>
+<p class="nm st" style="margin-top:0">Rayxona</p>
+<div class="chips st">
+<span class="chip"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>28-dekabr 2026</span>
+<span class="chip"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>18:00</span>
+<span class="chip"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>“Visol” to'yxonasi · Uychi</span>
+</div>
+<a class="down st" href="#couple">Pastga suring<i></i></a>
+</div>
+</div>
+
+<style>
+.couple{position:relative;margin-top:10px;overflow:hidden}
+.couple img{transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.couple.in img{transform:scale(1)}
+.garl{position:relative;overflow:hidden}
+.garl img{transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(.6deg) scale(1.02)}}
+.orn{display:block;margin:10px auto 14px;width:130px;height:18px}
+.blk{padding:30px 28px 0}
+.h{margin:0;font:500 clamp(28px,7.6vw,34px)/1.2 "Cormorant Garamond",serif;color:#3f382f}
+.p{max-width:34ch;margin:14px auto 0;font-size:19px;color:#5a4d40}
+.kick{margin:0;font-size:17px;font-style:italic;color:var(--soft)}
+.arch{width:min(300px,72%);margin:34px auto 0;border-radius:200px 200px 0 0;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 0 8px var(--paper),0 0 0 9px var(--line)}
+.arch img{aspect-ratio:3/4;object-fit:cover;transform:scale(1.15);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.arch.in img{transform:scale(1)}
+.date{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-top:8px}
+.date b{font:500 clamp(72px,22vw,104px)/1 "Cormorant Garamond",serif;color:var(--gold)}
+.date span{font-size:clamp(44px,12vw,58px)}
+.sub{margin:6px 0 0;font-size:19px}
+.time{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;font:500 clamp(58px,17vw,78px)/1 "Cormorant Garamond",serif;color:var(--gold)}
+.time svg{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:1.3}
+.time .hand{transform-origin:22px 22px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vn{margin:8px 0 0;font:500 clamp(28px,8vw,34px)/1.2 "Cormorant Garamond",serif;color:#3f382f}
+.btns{display:grid;gap:10px;max-width:320px;margin:18px auto 0}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fbf7f0;color:var(--ink);font:600 16px "Cormorant Garamond",serif;transition:transform .2s,background .2s}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.6}
+</style>
+<figure class="couple rv" id="couple" style="margin:0">
+<img src="img/couple.jpg" alt="Kelin va kuyov gullar ostida qo'l ushlashib ketmoqda. Ikki qalbning bir yo'lda tutashuvi — eng go'zal baxt!">
+</figure>
+
+<div class="garl rv"><img src="img/garland.jpg" alt=""></div>
+<div class="blk" style="padding-top:6px">
+<svg class="orn rv" viewBox="0 0 150 20" aria-hidden="true"><path d="M0 10h60M90 10h60" stroke="#d6b46a"/><circle cx="75" cy="10" r="5" fill="none" stroke="#d6b46a"/><circle cx="72" cy="10" r="3" fill="none" stroke="#d6b46a"/></svg>
+<h2 class="h rv">Aziz do'stlar, yaqinlar,<br>mehribon qarindoshlar!</h2>
+<p class="p rv">Farzandlarimiz Islomjon va Rayxonaning nikoh to'ylariga sizni lutfan taklif etamiz.</p>
+<p class="p rv">Shu baxtli kunimizda biz bilan birga bo'lishingizni chin dildan istaymiz!</p>
+<p class="p rv">Sizning tabriklaringiz va ishtirokingiz biz uchun eng katta baxt bo'ladi!</p>
+</div>
+
+<div class="arch rv"><img src="img/door.jpg" alt=""></div>
+<div class="blk" style="padding-top:18px">
+<p class="kick rv">Sana</p>
+<div class="date rv"><b>28</b><span class="script">Dekabr</span></div>
+<p class="sub rv">2026, dushanba</p>
+</div>
+
+<div class="arch rv"><img src="img/night.jpg" alt=""></div>
+<div class="blk" style="padding-top:18px">
+<p class="kick rv">Vaqt</p>
+<div class="time rv"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="M22 10v12"/><path class="hand" d="M22 22l8 5"/></svg>18:00</div>
+<p class="sub rv">kechqurun</p>
+</div>
+
+<div class="arch rv"><img src="img/open.jpg" alt=""></div>
+<div class="blk" style="padding-top:18px">
+<p class="kick rv">Manzil</p>
+<p class="vn rv">“Visol” to'yxonasi</p>
+<p class="sub rv" style="font-size:17px;color:var(--soft)">Namangan viloyati, Uychi tumani, Yangichek</p>
+<div class="btns rv">
+<a class="btn" href="https://yandex.uz/maps/?pt=71.82842,41.02741&amp;z=17&amp;l=map" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Yandex xarita</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=41.02741,71.82842" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Google Maps</a>
+<button class="btn" type="button" id="copy"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>Manzilni nusxalash</button>
+</div>
+</div>
+
+<style>
+.cal{max-width:340px;margin:16px auto 0}
+.cal h3{margin:0 0 12px;font:500 clamp(30px,8vw,36px) "Cormorant Garamond",serif;color:#3f382f}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 2px;font-size:16px}
+.grid b{font-weight:500;font-size:14px;color:#8a7a66}
+.grid span{padding:6px 0;position:relative}
+.grid .on{color:#fff;font-weight:600;z-index:0}
+.grid .on::before{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--gold);z-index:-1;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(214,180,106,.25)}}
+.dove{width:70px;margin:40px auto 0;animation:fly 4s ease-in-out infinite}
+@keyframes fly{50%{transform:translateY(-8px) rotate(-3deg)}}
+.dua{max-width:30ch;margin:10px auto 0;font-size:21px;font-style:italic;color:#4f4337}
+.cdw{position:relative;margin-top:46px;color:#fff;overflow:hidden}
+.cdw>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.22) translate(-3%,2%)}}
+.cdw::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--paper),rgba(20,28,58,.35) 18%,rgba(20,28,58,.55) 70%,var(--paper));z-index:1}
+.cdin{position:relative;z-index:2;padding:80px 22px 90px}
+.cdin .script{color:#f3d98f;font-size:clamp(44px,12vw,56px);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px auto 0;max-width:340px}
+.cd div{background:rgba(255,255,255,.14);border:1px solid rgba(255,240,200,.45);border-radius:12px;padding:12px 0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cd b{display:block;font:500 32px/1.1 "Cormorant Garamond",serif;color:#fff;font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;letter-spacing:.06em;color:#f6ead0}
+.today{margin:20px 0 0;font:400 clamp(30px,8vw,38px) "Great Vibes",cursive;color:#f3d98f;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.fin img{width:100%}
+.end{margin:10px 0 0;font-size:clamp(44px,12vw,56px)}
+</style>
+<div class="garl rv" style="margin-top:40px"><img src="img/garland.jpg" alt=""></div>
+<div class="cal rv">
+<h3>Dekabr 2026</h3>
+<div class="grid" id="grid"></div>
+<p class="kick" style="margin-top:16px">Kalendarga qo'shish</p>
+<div class="btns" style="margin-top:8px"><a class="btn" id="gcal" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>Google kalendar</a></div>
+</div>
+
+<svg class="dove rv" viewBox="0 0 80 60" aria-hidden="true"><path d="M30 34C20 26 12 12 14 2c8 6 14 14 20 24 0-12 4-22 10-26 2 12 0 24-4 34z" fill="#fff" stroke="#e8d8d2"/><path d="M22 36c6-8 22-12 34-6 5 2 9 0 13-3 1 5-2 8-7 10-8 4-18 9-30 9-6 0-10-4-10-10z" fill="#fff" stroke="#e8d8d2"/><path d="M22 40l-14 8 4 2 10-6z" fill="#f4e4e7"/><circle cx="62" cy="31" r="1.2" fill="#5a4a40"/><path d="M68 32l6 1-6 2z" fill="#e3a08c"/></svg>
+<div class="blk" style="padding-top:0">
+<p class="kick rv">Duo</p>
+<p class="dua rv">Yo Rabbim, bu ikki yosh qalbni mehr va sadoqat bilan bog'la. Oilalariga baraka, xonadonlariga tinchlik va baxt ato et.</p>
+<p class="script rv" style="font-size:40px;margin:10px 0 0">Omin!</p>
+</div>
+
+<div class="cdw rv">
+<img src="img/night.jpg" alt="">
+<div class="cdin">
+<p class="script" style="margin:0">Har lahzani<br>sanayapmiz</p>
+<div class="cd">
+<div><b id="cdD">0</b><small>KUN</small></div>
+<div><b id="cdH">00</b><small>SOAT</small></div>
+<div><b id="cdM">00</b><small>DAQIQA</small></div>
+<div><b id="cdS">00</b><small>SONIYA</small></div>
+</div>
+<p class="today" id="today">Bugun bizning kunimiz!</p>
+</div>
+</div>
+
+<div class="fin garl rv"><img src="img/final.jpg" alt=""></div>
+<p class="end script rv">Sizni kutib qolamiz</p>
+<svg class="orn rv" viewBox="0 0 150 20" aria-hidden="true"><path d="M0 10h60M90 10h60" stroke="#d6b46a"/><circle cx="75" cy="10" r="5" fill="none" stroke="#d6b46a"/><circle cx="72" cy="10" r="3" fill="none" stroke="#d6b46a"/></svg>
+</section>
+
+<style>
+.bar{position:fixed;left:50%;bottom:14px;width:min(446px,calc(100% - 24px));transform:translate(-50%,140%);display:grid;grid-template-columns:1fr 1.6fr;gap:8px;padding:8px;border-radius:16px;background:rgba(245,239,228,.92);border:1px solid var(--line);box-shadow:0 8px 30px rgba(60,45,20,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:8;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bar.on{transform:translate(-50%,0)}
+.bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;text-decoration:none;font:600 15px "Cormorant Garamond",serif;color:var(--ink);border:1px solid var(--line);background:#fbf7f0}
+.bar a.dark{background:var(--olive);color:#fff;border-color:var(--olive)}
+.bar svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.mus{position:fixed;top:14px;right:max(14px,calc(50% - 235px + 14px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(251,247,240,.9);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;z-index:9;box-shadow:0 4px 14px rgba(60,45,20,.12);backdrop-filter:blur(6px)}
+.mus span{width:2px;height:16px;background:var(--olive);border-radius:2px;transform:scaleY(.35);transition:transform .3s}
+.mus.on span{animation:eq 1s ease-in-out infinite}
+.mus.on span:nth-child(2){animation-delay:.25s}.mus.on span:nth-child(3){animation-delay:.5s}.mus.on span:nth-child(4){animation-delay:.12s}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.mus:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:16px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.petal{position:fixed;top:-20px;width:11px;height:9px;border-radius:60% 0 60% 0;background:#eeb4c3;opacity:.8;pointer-events:none;animation:fall linear forwards;z-index:6}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg)}}
+</style>
+</main>
+<nav class="bar" id="bar">
+<a class="cal-link" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1v4M11 1v4"/></svg>Kalendar</a>
+<a class="dark" href="https://yandex.uz/maps/?pt=71.82842,41.02741&amp;z=17&amp;l=map" target="_blank" rel="noopener"><svg viewBox="0 0 16 16"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Xaritada ochish</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button class="mus" id="mus" type="button" aria-label="Musiqani o'chirish" hidden><span></span><span></span><span></span><span></span></button>
+
+<script>
+{
+const card=document.getElementById('card'),cover=document.getElementById('cover'),door=document.getElementById('door'),inv=document.getElementById('inv'),bar=document.getElementById('bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Islomjon va Rayxona — Nikoh to\'yi')+'&dates=20261228T130000Z/20261228T180000Z&location='+encodeURIComponent("Visol to'yxonasi, Uychi tumani, Yangichek");
+document.getElementById('gcal').href=gcal;document.querySelector('.cal-link').href=gcal;
+
+function petals(n){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('i');p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.setProperty('--dx',(Math.random()*180-90)+'px');
+    p.style.animationDuration=(5+Math.random()*5)+'s';
+    p.style.animationDelay=(Math.random()*3)+'s';
+    if(i%3===0)p.style.background='#fbf7f1';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),14000);
+  }
+}
+let opened=false;
+const music=document.getElementById('music'),mus=document.getElementById('mus');
+function fadeTo(v){const st=music.volume,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1500);music.volume=st+(v-st)*k;if(k<1)requestAnimationFrame(f)})(t0)}
+async function play(){try{music.volume=0;await music.play();fadeTo(.8);mus.classList.add('on');mus.setAttribute('aria-label',"Musiqani o'chirish")}catch(e){mus.classList.remove('on');mus.setAttribute('aria-label','Musiqani yoqish')}}
+mus.addEventListener('click',()=>{if(music.paused)play();else{music.pause();mus.classList.remove('on');mus.setAttribute('aria-label','Musiqani yoqish')}});
+function open(){
+  if(opened)return;opened=true;
+  mus.hidden=false;play();
+  cover.classList.add('open');
+  setTimeout(()=>{
+    card.classList.add('shown');window.scrollTo(0,0);
+    cover.classList.add('gone');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>inv.classList.add('play')));
+    petals(30);
+    setTimeout(()=>{cover.remove()},1100);
+    setInterval(()=>petals(6),5000);
+  },reduce?0:2000);
+}
+door.addEventListener('click',open);
+door.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const topEl=document.getElementById('top');
+const barIo=new IntersectionObserver(es=>{for(const e of es)bar.classList.toggle('on',!e.isIntersecting&&opened)},{threshold:.35});
+barIo.observe(topEl);
+
+const g=document.getElementById('grid');
+let h=['Du','Se','Ch','Pa','Ju','Sh','Ya'].map(d=>'<b>'+d+'</b>').join('')+'<span></span>';
+for(let d=1;d<=31;d++)h+='<span'+(d===28?' class="on"':'')+'>'+d+'</span>';
+g.innerHTML=h;
+
+const toast=document.getElementById('toast');
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t="“Visol” to'yxonasi, Namangan viloyati, Uychi tumani, Yangichek (41.02741, 71.82842)";
+  try{await navigator.clipboard.writeText(t);toast.textContent='Manzil nusxalandi'}catch(e){toast.textContent=t}
+  toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2400);
+});
+
+const target=new Date('2026-12-28T18:00:00+05:00').getTime();
+const el={d:document.getElementById('cdD'),h:document.getElementById('cdH'),m:document.getElementById('cdM'),s:document.getElementById('cdS')};
+const today=document.getElementById('today');
+function tick(){
+  let t=Math.max(0,Math.floor((target-Date.now())/1000));
+  el.d.textContent=Math.floor(t/86400);t%=86400;
+  el.h.textContent=String(Math.floor(t/3600)).padStart(2,'0');t%=3600;
+  el.m.textContent=String(Math.floor(t/60)).padStart(2,'0');
+  el.s.textContent=String(t%60).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
